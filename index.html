@@ -4,10 +4,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Why Busy Moms Can't Stop Eating at Night (It's Not What You Think)</title>
+  <title>The Three Window Reset | Why You Can't Stop Eating at Night</title>
+  <meta name="description" content="Discover why willpower isn't the problem and how the Three Window Reset timing protocol helps busy moms reclaim control over food cravings.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Three Window Reset | Why You Can't Stop Eating at Night">
+  <meta property="og:description" content="A simple timing protocol for busy moms to interrupt the biological craving windows.">
+  <meta property="og:image" content="https://wbhkatzgiyaerfmahyhy.supabase.co/storage/v1/object/public/IMGES%201/freepik__other-black-text-on-a-white-background-that-reads-__69785.png">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:title" content="The Three Window Reset | Why You Can't Stop Eating at Night">
+  <meta property="twitter:description" content="A simple timing protocol for busy moms to interrupt the biological craving windows.">
+
+  <!-- Fonts & AOS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap"
     rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
   <style>
     *,
     *::before,
@@ -30,17 +48,43 @@
       --amber-light: #FAEEDA;
       --coral: #D85A30;
       --coral-light: #FAECE7;
-      --border: rgba(28, 28, 26, 0.1);
-      --border-strong: rgba(28, 28, 26, 0.2);
+      --border: rgba(28, 28, 26, 0.08); /* Lighter border */
+      --border-strong: rgba(28, 28, 26, 0.15);
+      
+      /* Premium Shadows */
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.02);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.02);
+      --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.05), 0 10px 10px -5px rgba(0,0,0,0.02);
+      
+      /* Glassmorphism */
+      --glass-bg: rgba(255, 255, 255, 0.7);
+      --glass-border: rgba(255, 255, 255, 0.4);
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
       background: var(--cream);
       color: var(--ink);
       font-family: 'Source Serif 4', Georgia, serif;
-      font-size: 18px;
-      line-height: 1.8;
+      font-size: 19px; /* Slightly larger base for readability */
+      line-height: 1.85;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Reading Progress Bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      background: var(--teal);
+      z-index: 1000;
+      transition: width 0.1s ease-out;
     }
 
     .masthead {
@@ -48,23 +92,32 @@
       border-bottom: 1px solid var(--border);
       padding: 16px 24px;
       text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(10px);
+      background: var(--glass-bg);
     }
 
     .masthead-label {
       font-family: 'Source Serif 4', serif;
       font-size: 11px;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--ink-muted);
+      font-weight: 500;
     }
 
     .masthead-brand {
       font-family: 'Playfair Display', serif;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--ink);
       letter-spacing: 0.02em;
       margin-top: 4px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
     .masthead-tagline {
@@ -76,7 +129,7 @@
 
     .category-bar {
       background: var(--teal);
-      padding: 8px 24px;
+      padding: 10px 24px;
       text-align: center;
     }
 
@@ -86,11 +139,12 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: #fff;
+      font-weight: 500;
     }
 
     .hero {
       background: var(--warm-white);
-      padding: 60px 24px 48px;
+      padding: 80px 24px 60px;
       text-align: center;
       border-bottom: 1px solid var(--border);
     }
@@ -98,42 +152,65 @@
     .hero-kicker {
       display: inline-block;
       font-size: 12px;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--teal-dark);
-      font-weight: 600;
-      margin-bottom: 20px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    
+    .hero-kicker::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 2px;
+      background: var(--teal);
+      margin: 8px auto 0;
     }
 
     .hero h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(28px, 5vw, 50px);
+      font-size: clamp(32px, 6vw, 56px);
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.15;
       color: var(--ink);
-      max-width: 780px;
-      margin: 0 auto 24px;
+      max-width: 840px;
+      margin: 0 auto 28px;
     }
 
     .hero h1 em {
       font-style: italic;
       color: var(--teal-dark);
+      position: relative;
+    }
+    
+    .hero h1 em::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      left: 0;
+      width: 100%;
+      height: 12px;
+      background: var(--teal-light);
+      z-index: -1;
+      opacity: 0.5;
     }
 
     .hero-deck {
-      font-size: clamp(16px, 2vw, 20px);
+      font-size: clamp(18px, 2.5vw, 22px);
       color: var(--ink-light);
-      max-width: 620px;
-      margin: 0 auto 32px;
+      max-width: 680px;
+      margin: 0 auto 40px;
       font-weight: 300;
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
     .byline {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 16px;
       font-size: 13px;
       color: var(--ink-muted);
       flex-wrap: wrap;
@@ -141,30 +218,31 @@
 
     .byline-dot {
       color: var(--border-strong);
+      font-size: 8px;
     }
 
     .article-wrap {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
     .article-body {
-      padding: 48px 0 80px;
+      padding: 60px 0 100px;
     }
 
     .drop-cap::first-letter {
       font-family: 'Playfair Display', serif;
-      font-size: 72px;
+      font-size: 84px;
       font-weight: 700;
       float: left;
-      line-height: 0.85;
-      margin: 8px 12px 0 0;
+      line-height: 0.7;
+      margin: 12px 14px 0 0;
       color: var(--teal-dark);
     }
 
     p {
-      margin-bottom: 1.5rem;
+      margin-bottom: 2rem;
       color: var(--ink);
     }
 
@@ -173,224 +251,283 @@
     }
 
     .pull-quote {
-      margin: 40px -20px;
-      padding: 32px 40px;
-      border-left: 4px solid var(--teal);
+      margin: 60px -40px;
+      padding: 48px 60px;
+      border-radius: 8px;
       background: var(--teal-light);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .pull-quote::before {
+      content: '"';
+      position: absolute;
+      top: -20px;
+      left: 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 160px;
+      color: var(--teal);
+      opacity: 0.1;
+      line-height: 1;
     }
 
     .pull-quote p {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(20px, 3vw, 26px);
+      font-size: clamp(24px, 4vw, 32px);
       font-style: italic;
       font-weight: 400;
-      line-height: 1.5;
+      line-height: 1.45;
       color: var(--teal-dark);
       margin: 0;
+      position: relative;
+      z-index: 1;
     }
 
     .pull-quote cite {
       display: block;
-      margin-top: 12px;
+      margin-top: 20px;
       font-family: 'Source Serif 4', serif;
-      font-size: 13px;
+      font-size: 14px;
       font-style: normal;
       color: var(--teal);
-      letter-spacing: 0.05em;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 600;
     }
 
     .scene-block {
       background: var(--warm-white);
       border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 32px 36px;
-      margin: 36px 0;
+      border-radius: 12px;
+      padding: 40px 44px;
+      margin: 48px 0;
       position: relative;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .scene-block:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
     }
 
     .scene-label {
       position: absolute;
-      top: -11px;
-      left: 24px;
+      top: -14px;
+      left: 32px;
       background: var(--teal);
       color: #fff;
-      font-size: 11px;
-      letter-spacing: 0.15em;
+      font-size: 10px;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      padding: 3px 12px;
-      border-radius: 2px;
+      padding: 4px 16px;
+      border-radius: 4px;
+      font-weight: 600;
     }
 
     .scene-block p {
       font-style: italic;
-      font-size: 17px;
+      font-size: 18px;
       color: var(--ink-light);
       margin-bottom: 0;
+      line-height: 1.7;
     }
 
     .section-divider {
       display: flex;
       align-items: center;
-      gap: 16px;
-      margin: 48px 0 40px;
+      gap: 20px;
+      margin: 60px 0 50px;
     }
 
     .section-divider::before,
     .section-divider::after {
       content: '';
       flex: 1;
-      height: 1px;
-      background: var(--border);
+      height: 1.5px;
+      background: var(--border-strong);
+      opacity: 0.3;
     }
 
     .section-divider-ornament {
-      width: 8px;
-      height: 8px;
+      width: 10px;
+      height: 10px;
       background: var(--teal);
-      border-radius: 50%;
+      transform: rotate(45deg);
       flex-shrink: 0;
     }
 
     h2 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(22px, 3vw, 30px);
+      font-size: clamp(28px, 4.5vw, 38px);
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.25;
       color: var(--ink);
-      margin-bottom: 20px;
+      margin-bottom: 24px;
       margin-top: 8px;
     }
 
     .highlight-box {
       background: var(--amber-light);
-      border-left: 4px solid var(--amber);
-      padding: 24px 28px;
-      margin: 36px 0;
-      border-radius: 0 4px 4px 0;
+      border-left: 5px solid var(--amber);
+      padding: 32px 36px;
+      margin: 48px 0;
+      border-radius: 0 8px 8px 0;
+      box-shadow: var(--shadow-sm);
     }
 
     .highlight-box p {
-      font-size: 16px;
+      font-size: 17px;
       color: var(--ink-light);
       margin: 0;
     }
 
     .highlight-box strong {
       color: var(--amber);
-      font-weight: 600;
+      font-weight: 700;
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      font-size: 18px;
     }
 
     .windows-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 16px;
-      margin: 36px 0;
+      gap: 24px;
+      margin: 48px 0;
     }
 
     .window-card {
       background: var(--warm-white);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 24px 28px;
+      border-radius: 12px;
+      padding: 32px 36px;
       display: flex;
-      gap: 20px;
+      gap: 24px;
       align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .window-card:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: var(--teal);
+      transform: scale(1.01);
     }
 
     .window-time {
       font-family: 'Playfair Display', serif;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--teal);
       white-space: nowrap;
-      min-width: 64px;
-      padding-top: 4px;
+      min-width: 80px;
+      padding: 6px 14px;
+      background: var(--teal-light);
+      border-radius: 6px;
+      text-align: center;
       letter-spacing: 0.03em;
     }
 
     .window-content h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 17px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
 
     .window-content p {
-      font-size: 15px;
+      font-size: 16px;
       color: var(--ink-light);
       margin: 0;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .testimonial {
-      margin: 40px 0;
-      padding: 28px 32px;
+      margin: 60px 0;
+      padding: 36px 40px;
       background: var(--warm-white);
       border: 1px solid var(--border);
-      border-top: 3px solid var(--teal);
-      border-radius: 0 0 4px 4px;
+      border-left: 4px solid var(--teal);
+      border-radius: 8px;
+      box-shadow: var(--shadow-md);
     }
 
     .testimonial-text {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(16px, 2.2vw, 19px);
+      font-size: clamp(18px, 2.5vw, 22px);
       font-style: italic;
       color: var(--ink);
-      line-height: 1.6;
-      margin-bottom: 12px !important;
+      line-height: 1.65;
+      margin-bottom: 18px !important;
     }
 
     .testimonial-source {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--ink-muted);
       margin: 0 !important;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .testimonial-source::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--border-strong);
     }
 
     .science-aside {
-      margin: 40px -20px;
-      padding: 32px 40px;
+      margin: 60px -40px;
+      padding: 48px;
       background: #F0F7F4;
-      border-radius: 4px;
+      border-radius: 8px;
+      border: 1px dashed var(--teal);
     }
 
     .science-aside-label {
-      font-size: 11px;
-      letter-spacing: 0.18em;
+      font-size: 12px;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--teal-dark);
-      font-weight: 600;
-      margin-bottom: 12px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .science-aside-label svg {
+      width: 20px;
+      height: 20px;
     }
 
     .science-aside p {
-      font-size: 15px;
+      font-size: 16px;
       color: var(--ink-light);
-    }
-
-    .science-aside p:last-child {
-      margin-bottom: 0;
+      line-height: 1.7;
     }
 
     .part-header {
       text-align: center;
-      margin: 48px 0 36px;
+      margin: 80px 0 48px;
     }
 
     .part-header-label {
-      font-size: 11px;
-      letter-spacing: 0.2em;
+      font-size: 12px;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
       color: var(--teal-dark);
-      font-weight: 600;
-      margin-bottom: 8px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      opacity: 0.8;
     }
 
     .part-header h2 {
       margin: 0;
-      font-size: clamp(24px, 3.5vw, 34px);
+      font-size: clamp(32px, 5vw, 42px);
     }
 
     /* PART TWO SPECIFIC STYLES */
@@ -420,116 +557,121 @@
     .protocol-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 20px;
-      margin: 36px 0;
+      gap: 32px;
+      margin: 48px 0;
     }
 
     .protocol-card {
       background: var(--warm-white);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 12px;
       overflow: hidden;
+      box-shadow: var(--shadow-md);
+      transition: all 0.3s ease;
+    }
+    
+    .protocol-card:hover {
+      box-shadow: var(--shadow-xl);
+      transform: translateY(-8px);
     }
 
     .protocol-card-header {
       background: var(--teal);
-      padding: 14px 24px;
+      padding: 24px 32px;
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 24px;
     }
 
     .protocol-number {
       font-family: 'Playfair Display', serif;
-      font-size: 28px;
+      font-size: 42px;
       font-weight: 700;
-      color: rgba(255, 255, 255, 0.35);
+      color: rgba(255, 255, 255, 0.2);
       line-height: 1;
     }
 
     .protocol-header-text h3 {
       font-family: 'Playfair Display', serif;
-      font-size: 16px;
+      font-size: 20px;
       font-weight: 700;
       color: #fff;
-      margin-bottom: 2px;
+      margin-bottom: 4px;
     }
 
     .protocol-header-text span {
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.75);
-      letter-spacing: 0.08em;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      letter-spacing: 0.1em;
       text-transform: uppercase;
+      font-weight: 500;
     }
 
     .protocol-card-body {
-      padding: 22px 24px;
+      padding: 32px;
     }
 
     .protocol-card-body p {
-      font-size: 15px;
+      font-size: 16px;
       color: var(--ink-light);
-      margin-bottom: 14px;
-      line-height: 1.65;
-    }
-
-    .protocol-card-body p:last-child {
-      margin-bottom: 0;
+      margin-bottom: 18px;
+      line-height: 1.7;
     }
 
     .protocol-timing {
       display: inline-block;
       font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--teal-dark);
       background: var(--teal-light);
-      padding: 4px 12px;
-      border-radius: 3px;
-      margin-bottom: 12px;
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin-bottom: 20px;
     }
 
     /* PRODUCT REVEAL BOX */
     .product-reveal {
-      margin: 48px 0;
+      margin: 80px 0;
       background: var(--warm-white);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
+      border-radius: 16px;
       overflow: hidden;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--border);
     }
 
     .product-reveal-header {
       background: var(--ink);
-      padding: 28px 32px;
+      padding: 48px 40px;
       text-align: center;
     }
 
     .product-reveal-header h2 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(20px, 3vw, 26px);
+      font-size: clamp(28px, 4vw, 36px);
       font-weight: 700;
       color: #fff;
-      margin: 0 0 8px;
+      margin: 0 0 12px;
     }
 
     .product-reveal-header p {
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.65);
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.6);
       margin: 0;
       font-style: italic;
     }
 
     .product-reveal-body {
-      padding: 32px;
+      padding: 48px;
     }
 
     .product-item {
       display: flex;
-      gap: 16px;
+      gap: 24px;
       align-items: flex-start;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--border);
+      padding: 32px 0;
+      border-bottom: 1.5px dashed var(--border);
     }
 
     .product-item:last-child {
@@ -538,77 +680,84 @@
     }
 
     .product-item-icon {
-      width: 36px;
-      height: 36px;
+      width: 48px;
+      height: 48px;
       background: var(--teal-light);
-      border-radius: 50%;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
     }
 
     .product-item-icon svg {
-      width: 16px;
-      height: 16px;
+      width: 24px;
+      height: 24px;
     }
 
     .product-item-text h4 {
       font-family: 'Playfair Display', serif;
-      font-size: 16px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .product-item-text p {
-      font-size: 14px;
-      color: var(--ink-light);
-      margin: 0;
-      line-height: 1.55;
-    }
-
-    /* OBJECTION BLOCKS */
-    .objection-block {
-      margin: 28px 0;
-      padding: 24px 28px;
-      background: var(--warm-white);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-    }
-
-    .objection-q {
-      font-family: 'Playfair Display', serif;
-      font-size: 17px;
-      font-style: italic;
-      color: var(--ink-muted);
-      margin-bottom: 10px;
-    }
-
-    .objection-q::before {
-      content: '"';
-    }
-
-    .objection-q::after {
-      content: '"';
-    }
-
-    .objection-a {
-      font-size: 15px;
+      font-size: 16px;
       color: var(--ink-light);
       margin: 0;
       line-height: 1.65;
     }
 
+    /* OBJECTION BLOCKS */
+    .objection-block {
+      margin: 32px 0;
+      padding: 32px 36px;
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .objection-q {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-style: italic;
+      color: var(--ink);
+      font-weight: 700;
+      margin-bottom: 12px;
+      position: relative;
+      padding-left: 24px;
+    }
+    
+    .objection-q::before {
+      content: 'Q:';
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-style: normal;
+      font-weight: 800;
+    }
+
+    .objection-a {
+      font-size: 16px;
+      color: var(--ink-light);
+      margin: 0;
+      line-height: 1.7;
+    }
+
     /* PRICE / CTA */
     .cta-section {
-      margin: 48px 0;
+      margin: 80px 0;
       background: var(--ink);
-      border-radius: 8px;
-      padding: 44px 36px;
+      border-radius: 20px;
+      padding: 80px 60px;
       text-align: center;
       position: relative;
       overflow: hidden;
+      box-shadow: var(--shadow-xl);
     }
 
     .cta-section::before {
@@ -617,58 +766,61 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 3px;
-      background: var(--teal);
+      height: 6px;
+      background: linear-gradient(90deg, var(--teal), var(--teal-dark));
     }
 
     .cta-kicker {
-      font-size: 11px;
-      letter-spacing: 0.2em;
+      font-size: 12px;
+      letter-spacing: 0.3em;
       text-transform: uppercase;
       color: var(--teal);
-      font-weight: 600;
-      margin-bottom: 12px;
+      font-weight: 800;
+      margin-bottom: 24px;
     }
 
     .cta-section h2 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(22px, 3.5vw, 30px);
+      font-size: clamp(32px, 5vw, 48px);
       color: #fff;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
+      line-height: 1.2;
     }
 
     .cta-section>p {
-      font-size: 16px;
-      color: rgba(255, 255, 255, 0.65);
-      max-width: 480px;
-      margin: 0 auto 32px;
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.7);
+      max-width: 580px;
+      margin: 0 auto 48px;
       line-height: 1.6;
     }
 
     .price-display {
-      margin: 0 auto 28px;
+      margin: 0 auto 40px;
       display: inline-block;
     }
 
     .price-was {
-      font-size: 16px;
-      color: rgba(255, 255, 255, 0.35);
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.4);
       text-decoration: line-through;
-      margin-bottom: 4px;
+      margin-bottom: 8px;
     }
 
     .price-now {
       font-family: 'Playfair Display', serif;
-      font-size: 56px;
+      font-size: 72px;
       font-weight: 700;
       color: #fff;
       line-height: 1;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.3);
     }
 
     .price-note {
-      font-size: 13px;
+      font-size: 14px;
       color: rgba(255, 255, 255, 0.5);
-      margin-top: 4px;
+      margin-top: 8px;
+      letter-spacing: 0.05em;
     }
 
     .cta-button {
@@ -676,76 +828,138 @@
       background: var(--teal);
       color: #fff;
       font-family: 'Source Serif 4', serif;
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      padding: 16px 44px;
-      border-radius: 4px;
+      font-size: clamp(18px, 2.5vw, 22px);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 22px 60px;
+      border-radius: 8px;
       text-decoration: none;
-      margin-bottom: 16px;
-      transition: background 0.2s;
+      margin-bottom: 24px;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
       cursor: pointer;
       border: none;
+      box-shadow: 0 8px 0 var(--teal-dark), 0 15px 25px rgba(0,0,0,0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta-button::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: rotate(45deg);
+      animation: shimmer 3s infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { transform: translateX(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) rotate(45deg); }
     }
 
     .cta-button:hover {
-      background: var(--teal-dark);
+      background: var(--teal);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--teal-dark), 0 10px 20px rgba(0,0,0,0.2);
+    }
+    
+    .cta-button:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--teal-dark), 0 5px 10px rgba(0,0,0,0.2);
     }
 
     .guarantee-note {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.4);
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.5);
       font-style: italic;
+      margin-top: 20px;
     }
 
     /* GUARANTEE BOX */
     .guarantee-box {
-      margin: 40px 0;
-      padding: 28px 32px;
-      background: var(--cream);
+      margin: 60px 0;
+      padding: 40px 48px;
+      background: var(--warm-white);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 16px;
       display: flex;
-      gap: 20px;
+      gap: 32px;
       align-items: flex-start;
+      box-shadow: var(--shadow-lg);
     }
 
     .guarantee-icon {
-      width: 48px;
-      height: 48px;
+      width: 64px;
+      height: 64px;
       background: var(--teal-light);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
     }
 
     .guarantee-icon svg {
-      width: 22px;
-      height: 22px;
+      width: 32px;
+      height: 32px;
     }
 
     .guarantee-text h4 {
       font-family: 'Playfair Display', serif;
-      font-size: 17px;
+      font-size: 22px;
       font-weight: 700;
       color: var(--ink);
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
 
     .guarantee-text p {
-      font-size: 14px;
+      font-size: 16px;
       color: var(--ink-light);
       margin: 0;
-      line-height: 1.6;
+      line-height: 1.7;
+    }
+
+    /* Back to Top Button */
+    #back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: var(--teal);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 1000;
+      box-shadow: var(--shadow-lg);
+      border: none;
+    }
+
+    #back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    #back-to-top:hover {
+      background: var(--teal-dark);
+      transform: scale(1.1);
     }
 
     /* CLOSING */
     .closing-section {
-      margin: 48px 0 0;
-      padding-top: 40px;
-      border-top: 1px solid var(--border);
+      margin: 80px 0 0;
+      padding-top: 60px;
+      border-top: 1px solid var(--border-strong);
     }
 
     .closing-section p {
@@ -754,10 +968,10 @@
 
     .sign-off {
       font-family: 'Playfair Display', serif;
-      font-size: 20px;
+      font-size: 24px;
       font-style: italic;
       color: var(--ink);
-      margin-top: 28px;
+      margin-top: 40px;
     }
 
     .sign-off-name {
@@ -770,59 +984,80 @@
     .disclaimer {
       background: var(--warm-white);
       border-top: 1px solid var(--border);
-      padding: 24px;
+      padding: 48px 24px;
       text-align: center;
     }
 
     .disclaimer p {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--ink-muted);
-      max-width: 680px;
+      max-width: 800px;
       margin: 0 auto;
-      line-height: 1.6;
+      line-height: 1.7;
+      opacity: 0.8;
     }
 
-    @media (max-width: 600px) {
-
-      .pull-quote,
-      .science-aside {
+    @media (max-width: 768px) {
+      .hero {
+        padding: 60px 20px 48px;
+      }
+      
+      .pull-quote, .science-aside {
         margin-left: 0;
         margin-right: 0;
+        padding: 32px 24px;
       }
-
-      .hero {
-        padding: 40px 20px 36px;
-      }
-
-      body {
-        font-size: 17px;
+      
+      .article-body {
+        padding: 40px 0 80px;
       }
 
       .window-card {
         flex-direction: column;
-        gap: 8px;
+        gap: 16px;
+        padding: 24px;
       }
 
       .window-time {
-        min-width: auto;
+        min-width: 100%;
       }
 
       .cta-section {
-        padding: 36px 24px;
+        padding: 60px 24px;
+        border-radius: 0;
+        margin-left: -24px;
+        margin-right: -24px;
       }
 
       .guarantee-box {
         flex-direction: column;
+        padding: 32px 24px;
+        text-align: center;
+        align-items: center;
+      }
+      
+      .guarantee-icon {
+        margin: 0 auto;
       }
 
       .product-reveal-body {
         padding: 24px;
       }
+      
+      .protocol-card-header {
+        padding: 20px 24px;
+      }
+      
+      .protocol-card-body {
+        padding: 24px;
+      }
     }
+
   </style>
 </head>
 
 <body>
+  <div id="progress-bar"></div>
 
   <!-- MASTHEAD -->
   <header class="masthead">
@@ -837,7 +1072,7 @@
   </div>
 
   <!-- HERO -->
-  <div class="hero">
+  <div class="hero" data-aos="fade-up">
     <span class="hero-kicker">Investigative Report</span>
     <h1>Why You're in Complete Control All Morning — and <em>Completely Off the Rails</em> by 9pm</h1>
     <p class="hero-deck">It's not willpower. It's not weakness. Science has finally explained the three daily moments
@@ -868,7 +1103,7 @@
 
       <p>I wasn't hungry. I want to be very clear about that. But I couldn't stop.</p>
 
-      <div class="scene-block">
+      <div class="scene-block" data-aos="fade-right">
         <span class="scene-label">Sound familiar?</span>
         <p>"During the day I feel really in control. But when the evening hits, especially after my baby is down, I'm
           exhausted, touched-out, and I binge. Stuff I don't even really want. Literally it's like a switch flips and I
@@ -888,11 +1123,11 @@
         And once I understood it, everything changed. Not because I found more willpower. Because I stopped needing it.
       </p>
 
-      <div class="section-divider">
+      <div class="section-divider" data-aos="fade-in">
         <div class="section-divider-ornament"></div>
       </div>
 
-      <div class="part-header">
+      <div class="part-header" data-aos="fade-up">
         <div class="part-header-label">Part One</div>
         <h2>The Day I Stopped Thinking I Was Broken</h2>
       </div>
@@ -908,7 +1143,7 @@
         salad, not a chicken breast. Chips. Chocolate. Bread. Something that will make my brain shut up for thirty
         seconds.</p>
 
-      <div class="pull-quote">
+      <div class="pull-quote" data-aos="zoom-in">
         <p>"At 3pm I'm ravenous, can't concentrate on work or anything else, and am craving carbs. I have a kid and a
           husband so I can't remove the sugar from the house."</p>
         <cite>— Real quote from a mom in an online health community</cite>
@@ -923,11 +1158,11 @@
 
       <p>Three moments. Every single day. Like clockwork.</p>
 
-      <div class="section-divider">
+      <div class="section-divider" data-aos="fade-in">
         <div class="section-divider-ornament"></div>
       </div>
 
-      <div class="part-header">
+      <div class="part-header" data-aos="fade-up">
         <div class="part-header-label">Part Two</div>
         <h2>What the Science Actually Says About When Your Body Turns Against You</h2>
       </div>
@@ -942,7 +1177,7 @@
 
       <p>This isn't theory. This is what the science actually shows:</p>
 
-      <div class="highlight-box">
+      <div class="highlight-box" data-aos="fade-left">
         <p><strong>On cortisol and morning control:</strong> Cortisol peaks in the first hour after you wake up. For
           most moms, that morning discipline you feel — the ability to eat clean, make good choices, feel in control —
           is partly cortisol doing its job. But as it drops through the morning, so does your natural appetite
@@ -954,7 +1189,7 @@
 
       <p>And then there's the afternoon.</p>
 
-      <div class="highlight-box">
+      <div class="highlight-box" data-aos="fade-left">
         <p><strong>On the 3pm wall:</strong> Research on circadian rhythms consistently shows that hunger peaks in the
           biological late afternoon — not because you haven't eaten enough, but because your body's internal clock is
           running a pre-programmed hunger sequence. At the same time, blood sugar regulation becomes less efficient. The
@@ -966,7 +1201,7 @@
         pickup, dinner prep, homework, activities. The peak of your hunger and cognitive drain lands at the peak of your
         logistical demands. The worst possible moment for your willpower to take a vacation.</p>
 
-      <div class="testimonial">
+      <div class="testimonial" data-aos="fade-right">
         <p class="testimonial-text">"It's the busiest part of my day — finish work, get the kids from childcare, rush
           home and make dinner. The food noise at this time really makes it hard to concentrate."</p>
         <p class="testimonial-source">— Health forum, 2024</p>
@@ -978,7 +1213,7 @@
 
       <p>And then the third window arrives after the kids are finally, <em>finally</em> asleep.</p>
 
-      <div class="highlight-box">
+      <div class="highlight-box" data-aos="fade-left">
         <p><strong>On the after-bedtime window:</strong> Sleep deprivation — even mild, chronic sleep deprivation of the
           kind every mother lives with — directly alters the hormones that regulate appetite. Ghrelin (the hunger
           hormone) rises. Leptin (the fullness hormone) falls. Your brain's reward system becomes more reactive to food
@@ -998,11 +1233,11 @@
         toward the pantry. The "switch flipping" isn't a character flaw. It's a hormone sequence completing its cycle.
       </p>
 
-      <div class="section-divider">
+      <div class="section-divider" data-aos="fade-in">
         <div class="section-divider-ornament"></div>
       </div>
 
-      <div class="part-header">
+      <div class="part-header" data-aos="fade-up">
         <div class="part-header-label">Part Three</div>
         <h2>The Three Windows — and Why Nothing You've Tried Was Built for Them</h2>
       </div>
@@ -1011,7 +1246,7 @@
         something clicks into place that no diet ever explained to you.</p>
 
       <div class="windows-grid">
-        <div class="window-card">
+        <div class="window-card" data-aos="fade-up" data-aos-delay="100">
           <div class="window-time">Window 1<br>~10–11am</div>
           <div class="window-content">
             <h3>The Morning Cortisol Drop</h3>
@@ -1021,7 +1256,7 @@
             </p>
           </div>
         </div>
-        <div class="window-card">
+        <div class="window-card" data-aos="fade-up" data-aos-delay="100">
           <div class="window-time">Window 2<br>~3–4pm</div>
           <div class="window-content">
             <h3>The Afternoon Energy Crash</h3>
@@ -1031,7 +1266,7 @@
               Willpower doesn't stand a chance against biology here.</p>
           </div>
         </div>
-        <div class="window-card">
+        <div class="window-card" data-aos="fade-up" data-aos-delay="100">
           <div class="window-time">Window 3<br>~9–11pm</div>
           <div class="window-content">
             <h3>The Night Stress Eating Window</h3>
@@ -1070,7 +1305,7 @@
         <em>when</em> your body decides to stage a coup.
       </p>
 
-      <div class="science-aside">
+      <div class="science-aside" data-aos="zoom-in">
         <div class="science-aside-label">The science, simply</div>
         <p>The interaction of cortisol rhythms, circadian-driven hunger peaks, and sleep-deprivation-altered appetite
           hormones creates a predictable daily pattern of vulnerability. These aren't random cravings. They are timed
@@ -1080,11 +1315,11 @@
             window opens</em> — not after the switch has already flipped.</p>
       </div>
 
-      <div class="section-divider">
+      <div class="section-divider" data-aos="fade-in">
         <div class="section-divider-ornament"></div>
       </div>
 
-      <div class="part-header">
+      <div class="part-header" data-aos="fade-up">
         <div class="part-header-label">Part Four</div>
         <h2>The Researcher Who Mapped the Windows — and Found a Way Out</h2>
       </div>
@@ -1110,7 +1345,7 @@
         specific moment <em>before</em> the window opens — not after the craving has already taken over. Each one
         biologically calibrated to interrupt the hormonal cascade at the precise moment it's most interruptible.</p>
 
-      <div class="testimonial">
+      <div class="testimonial" data-aos="fade-right">
         <p class="testimonial-text">"For the first time in years, I feel calm around food. Not white-knuckling it.
           Actually calm. The moments that used to break me every day — they're still there, but they stopped feeling
           like emergencies."</p>
@@ -1128,11 +1363,11 @@
       <!-- PART TWO BEGINS HERE -->
       <!-- ============================================================ -->
 
-      <div class="section-divider">
+      <div class="section-divider" data-aos="fade-in">
         <div class="section-divider-ornament"></div>
       </div>
 
-      <div class="part-header">
+      <div class="part-header" data-aos="fade-up">
         <div class="part-header-label">Part Five</div>
         <h2>What the Reset Actually Does — and Why It Works When Everything Else Failed</h2>
       </div>
@@ -1152,7 +1387,7 @@
       <p>Here's how it works for each of the three windows:</p>
 
       <div class="protocol-grid">
-        <div class="protocol-card">
+        <div class="protocol-card" data-aos="fade-up">
           <div class="protocol-card-header">
             <div class="protocol-number">01</div>
             <div class="protocol-header-text">
@@ -1171,7 +1406,7 @@
           </div>
         </div>
 
-        <div class="protocol-card">
+        <div class="protocol-card" data-aos="fade-up">
           <div class="protocol-card-header">
             <div class="protocol-number">02</div>
             <div class="protocol-header-text">
@@ -1193,7 +1428,7 @@
           </div>
         </div>
 
-        <div class="protocol-card">
+        <div class="protocol-card" data-aos="fade-up">
           <div class="protocol-card-header">
             <div class="protocol-number">03</div>
             <div class="protocol-header-text">
@@ -1222,11 +1457,11 @@
         <cite>— From a mom of three who completed the 30-day protocol</cite>
       </div>
 
-      <div class="section-divider">
+      <div class="section-divider" data-aos="fade-in">
         <div class="section-divider-ornament"></div>
       </div>
 
-      <div class="part-header">
+      <div class="part-header" data-aos="fade-up">
         <div class="part-header-label">Part Six</div>
         <h2>What's Actually Inside the Three Window Reset</h2>
       </div>
@@ -1235,7 +1470,7 @@
         The Three Window Reset is a digital program — three components, all immediately accessible, all designed to be
         used in the moments when you have the least available bandwidth.</p>
 
-      <div class="product-reveal">
+      <div class="product-reveal" data-aos="flip-up">
         <div class="product-reveal-header">
           <h2>The Three Window Reset</h2>
           <p>Everything you receive at the $27 price point</p>
@@ -1293,11 +1528,11 @@
       <p>No subscription. No app. No recurring charges. One $27 purchase, instant access, works on any device. The guide
         you print, the card you stick on the fridge, the script you screenshot to your phone.</p>
 
-      <div class="section-divider">
+      <div class="section-divider" data-aos="fade-in">
         <div class="section-divider-ornament"></div>
       </div>
 
-      <div class="part-header">
+      <div class="part-header" data-aos="fade-up">
         <div class="part-header-label">Part Seven</div>
         <h2>The Objections I Hear Most Often — Answered Honestly</h2>
       </div>
@@ -1305,7 +1540,7 @@
       <p>After sharing this protocol with thousands of women, the same questions come up. I want to answer them without
         the usual wellness industry spin.</p>
 
-      <div class="objection-block">
+      <div class="objection-block" data-aos="fade-up">
         <div class="objection-q">I've tried everything and nothing works for me. Why would this be any different?</div>
         <p class="objection-a">Because nothing you've tried was addressing the window itself. Every diet, app, and
           program you've used was built around what you eat — your macros, your calories, your food choices. Not one of
@@ -1314,21 +1549,21 @@
           target.</p>
       </div>
 
-      <div class="objection-block">
+      <div class="objection-block" data-aos="fade-up">
         <div class="objection-q">It's just PDFs. How is that worth $27?</div>
         <p class="objection-a">The transformation isn't in the page count. It's in having a move ready before the window
           opens — something you don't have right now. You've been arriving to a knife fight unarmed every single day.
           The protocol is the knife. The format is just the delivery mechanism.</p>
       </div>
 
-      <div class="objection-block">
+      <div class="objection-block" data-aos="fade-up">
         <div class="objection-q">I don't have time for another program.</div>
         <p class="objection-a">Each reset takes two to three minutes. This was built specifically for women with no
           bandwidth, no margin, and no time for anything that requires setup, prep, or a quiet kitchen. If you have
           three minutes before the 3pm hit — and you do, even on the worst days — you have time for this.</p>
       </div>
 
-      <div class="objection-block">
+      <div class="objection-block" data-aos="fade-up">
         <div class="objection-q">I'm in perimenopause. Is this still relevant to me?</div>
         <p class="objection-a">It's more relevant. The three windows are more intense during hormonal transitions — the
           3pm crash, the night eating, the 2–4am wake-up craving. Declining estrogen amplifies the cortisol and blood
@@ -1336,7 +1571,7 @@
           the same mechanism simply runs louder during this phase of life.</p>
       </div>
 
-      <div class="objection-block">
+      <div class="objection-block" data-aos="fade-up">
         <div class="objection-q">What if I'm an emotional eater, not just a craving person?</div>
         <p class="objection-a">Emotional eating and craving biology aren't separate problems — they share the same
           windows. Stress, depletion, and the neurochemical crash of the evening hit the same reward circuitry that
@@ -1344,7 +1579,7 @@
           architecture.</p>
       </div>
 
-      <div class="objection-block">
+      <div class="objection-block" data-aos="fade-up">
         <div class="objection-q">$27 seems too low. Is this legitimate?</div>
         <p class="objection-a">It's priced low on purpose. The women who need this most have already spent $497 on
           bootcamps that broke at 9pm. They've spent $130 on annual app subscriptions that logged their failures without
@@ -1353,11 +1588,11 @@
           extract the maximum from someone already at the end of her rope.</p>
       </div>
 
-      <div class="section-divider">
+      <div class="section-divider" data-aos="fade-in">
         <div class="section-divider-ornament"></div>
       </div>
 
-      <div class="part-header">
+      <div class="part-header" data-aos="fade-up">
         <div class="part-header-label">Part Eight</div>
         <h2>What Women Are Saying After 30 Days</h2>
       </div>
@@ -1366,20 +1601,20 @@
         specific amount of weight in a specific number of days. What I can share is what women describe after 30 days of
         using the protocol consistently — in their own words, about their own experience.</p>
 
-      <div class="testimonial">
+      <div class="testimonial" data-aos="fade-right">
         <p class="testimonial-text">"The 3pm thing is just gone. I don't understand it, but it's gone. I still feel a
           little pull sometimes but it doesn't feel like an emergency anymore. I just... walk past it."</p>
         <p class="testimonial-source">— Mom of two, age 43, used the afternoon reset for 3 weeks</p>
       </div>
 
-      <div class="testimonial">
+      <div class="testimonial" data-aos="fade-right">
         <p class="testimonial-text">"I've been doing the night reset for two weeks. I still sit on the couch. I still
           watch TV. But the chips don't call me the way they used to. Last night I realized I'd watched a whole show and
           hadn't thought about food once. That has never happened."</p>
         <p class="testimonial-source">— Stay-at-home mom, age 39, two kids under 7</p>
       </div>
 
-      <div class="testimonial">
+      <div class="testimonial" data-aos="fade-right">
         <p class="testimonial-text">"I'm 47, perimenopause, and I felt completely off the rails with sugar cravings. I
           was ready to ask my doctor about medication. The afternoon reset alone changed something. I don't know the
           exact mechanism but the 'food noise' — that's the only word for it — got so much quieter."</p>
@@ -1390,11 +1625,11 @@
         more durable: the feeling of being in the moment rather than ambushed by it. The craving becomes a suggestion
         instead of a command. And a suggestion — you can actually respond to.</p>
 
-      <div class="section-divider">
+      <div class="section-divider" data-aos="fade-in">
         <div class="section-divider-ornament"></div>
       </div>
 
-      <div class="part-header">
+      <div class="part-header" data-aos="fade-up">
         <div class="part-header-label">Part Nine</div>
         <h2>The Only Question That Actually Matters</h2>
       </div>
@@ -1421,7 +1656,7 @@
 
       <p>That's who this is for. That's when it works.</p>
 
-      <div class="cta-section">
+      <div class="cta-section" data-aos="zoom-out">
         <div class="cta-kicker">30-Day Risk-Free Access</div>
         <h2>Get the Three Window Reset Today</h2>
         <p>Instant access to the full protocol — the main guide, the quick reference card, and the craving emergency
@@ -1434,10 +1669,17 @@
         <br>
         <a class="cta-button" href="#">Yes — I Want the Three Window Reset</a>
         <br>
+        <div class="trust-badges" style="margin-top: 10px; opacity: 0.6; display: flex; justify-content: center; gap: 12px; filter: grayscale(1) invert(1);">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" style="height: 12px;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" style="height: 12px;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" style="height: 12px;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_logo%2C_revised_2016.svg" alt="Stripe" style="height: 12px;">
+        </div>
+        <br>
         <div class="guarantee-note">30-day money-back guarantee. If it doesn't work, you pay nothing.</div>
       </div>
 
-      <div class="guarantee-box">
+      <div class="guarantee-box" data-aos="fade-up">
         <div class="guarantee-icon">
           <svg viewBox="0 0 22 22" fill="none" stroke="#1D9E75" stroke-width="1.5">
             <path d="M11 2L3 6v6c0 4.4 3.4 8.5 8 9.5 4.6-1 8-5.1 8-9.5V6L11 2z" />
@@ -1471,12 +1713,60 @@
   </div>
 
   <div class="disclaimer">
+    <p style="margin-bottom: 20px;">
+      <a href="#" style="color: var(--ink-muted); text-decoration: none; margin: 0 10px;">Privacy Policy</a> | 
+      <a href="#" style="color: var(--ink-muted); text-decoration: none; margin: 0 10px;">Terms of Service</a> | 
+      <a href="#" style="color: var(--ink-muted); text-decoration: none; margin: 0 10px;">Contact Support</a>
+    </p>
     <p>This article is for informational purposes only and does not constitute medical advice. Individual results may
       vary. The Three Window Reset is a digital wellness program and is not intended to diagnose, treat, or cure any
       medical condition. Always consult your physician before beginning any new health program. The testimonials shared
       represent individual experiences and are not a guarantee of typical results.</p>
+    <p style="margin-top: 24px; font-weight: 600;">&copy; <script>document.write(new Date().getFullYear())</script> Wellness &amp; Women's Health. All rights reserved.</p>
   </div>
 
+  <button id="back-to-top" title="Go to top">↑</button>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 800,
+      offset: 100,
+      once: true
+    });
+
+    // Reading Progress Bar
+    window.onscroll = function() {
+      updateProgressBar();
+      toggleBackToTop();
+    };
+
+    function updateProgressBar() {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById("progress-bar").style.width = scrolled + "%";
+    }
+
+    // Back to Top functionality
+    const backToTopBtn = document.getElementById("back-to-top");
+    
+    function toggleBackToTop() {
+      if (document.body.scrollTop > 500 || document.documentElement.scrollTop > 500) {
+        backToTopBtn.classList.add("show");
+      } else {
+        backToTopBtn.classList.remove("show");
+      }
+    }
+
+    backToTopBtn.onclick = function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    };
+  </script>
 </body>
 
 </html>
