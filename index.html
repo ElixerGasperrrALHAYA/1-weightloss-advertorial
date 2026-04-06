@@ -73,6 +73,7 @@
       font-size: 19px; /* Slightly larger base for readability */
       line-height: 1.85;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     /* Reading Progress Bar */
@@ -1025,8 +1026,14 @@
       .cta-section {
         padding: 60px 24px;
         border-radius: 0;
-        margin-left: -24px;
-        margin-right: -24px;
+        margin-left: 0;
+        margin-right: 0;
+        width: 100vw;
+        position: relative;
+        left: 50%;
+        right: 50%;
+        margin-left: -50vw;
+        margin-right: -50vw;
       }
 
       .guarantee-box {
@@ -1669,11 +1676,11 @@
         <br>
         <a class="cta-button" href="https://jenwithyou.myfunnelish.com/jenwithyou">Yes — I Want the Three Window Reset</a>
         <br>
-        <div class="trust-badges" style="margin-top: 10px; opacity: 0.6; display: flex; justify-content: center; gap: 12px; filter: grayscale(1) invert(1);">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" style="height: 12px;">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard" style="height: 12px;">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" alt="PayPal" style="height: 12px;">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Stripe_logo%2C_revised_2016.svg" alt="Stripe" style="height: 12px;">
+        <div class="trust-badges" style="margin-top: 20px; display: flex; justify-content: center; gap: 14px; align-items: center;">
+          <img src="https://wbhkatzgiyaerfmahyhy.supabase.co/storage/v1/object/public/IMGES%201/Visa.png" alt="Visa" style="height: 18px; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));">
+          <img src="https://wbhkatzgiyaerfmahyhy.supabase.co/storage/v1/object/public/IMGES%201/Mastercard.png" alt="Mastercard" style="height: 18px; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));">
+          <img src="https://wbhkatzgiyaerfmahyhy.supabase.co/storage/v1/object/public/IMGES%201/ApplePay.png" alt="Apple Pay" style="height: 18px; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));">
+          <img src="https://wbhkatzgiyaerfmahyhy.supabase.co/storage/v1/object/public/IMGES%201/Amex.png" alt="Amex" style="height: 18px; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.1));">
         </div>
         <br>
         <div class="guarantee-note">30-day money-back guarantee. If it doesn't work, you pay nothing.</div>
